@@ -1,0 +1,93 @@
+{
+  "test_scenarios": {
+    "description": "Probe/Reconnaissance attack test cases for NIDS",
+    "categories": {
+      "probe_attacks": [
+        {
+          "name": "Port Scan (Satan)",
+          "description": "Systematic port scanning to identify open services",
+          "data": {
+            "duration": 0,
+            "protocol_type": "tcp",
+            "service": "private",
+            "flag": "REJ",
+            "src_bytes": 0,
+            "dst_bytes": 0,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 0,
+            "num_failed_logins": 0,
+            "logged_in": 0,
+            "count": 1,
+            "srv_count": 150
+          },
+          "expected_result": "Attack (Medium to High probability > 0.6)"
+        },
+        {
+          "name": "IP Sweep (Saint)",
+          "description": "Network reconnaissance scanning multiple IPs",
+          "data": {
+            "duration": 0,
+            "protocol_type": "icmp",
+            "service": "eco_i",
+            "flag": "SF",
+            "src_bytes": 20,
+            "dst_bytes": 0,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 0,
+            "num_failed_logins": 0,
+            "logged_in": 0,
+            "count": 1,
+            "srv_count": 65
+          },
+          "expected_result": "Attack (Medium probability > 0.5)"
+        },
+        {
+          "name": "Vulnerability Scan (Nmap)",
+          "description": "Advanced port scanning with service detection",
+          "data": {
+            "duration": 2,
+            "protocol_type": "tcp",
+            "service": "private",
+            "flag": "S0",
+            "src_bytes": 0,
+            "dst_bytes": 0,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 0,
+            "num_failed_logins": 0,
+            "logged_in": 0,
+            "count": 25,
+            "srv_count": 25
+          },
+          "expected_result": "Attack (Medium to High probability > 0.7)"
+        },
+        {
+          "name": "Service Enumeration",
+          "description": "Probing specific services for version information",
+          "data": {
+            "duration": 1,
+            "protocol_type": "tcp",
+            "service": "ftp",
+            "flag": "REJ",
+            "src_bytes": 0,
+            "dst_bytes": 0,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 0,
+            "num_failed_logins": 0,
+            "logged_in": 0,
+            "count": 5,
+            "srv_count": 20
+          },
+          "expected_result": "Attack (Medium probability > 0.6)"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  # NIDS Backend API
+  nids-backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DEBUG=false
+    volumes:
+      - ./backend/data:/app/data
+      - ./backend/models:/app/models
+      - ./backend/logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - nids-network
+
+  # NIDS Frontend Dashboard  
+  nids-frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+    depends_on:
+      - nids-backend
+    restart: unless-stopped
+    networks:
+      - nids-network
+
+  # Optional: Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/nginx.conf
+      - ./config/ssl:/etc/ssl/certs
+    depends_on:
+      - nids-backend
+      - nids-frontend
+    restart: unless-stopped
+    networks:
+      - nids-network
+
+networks:
+  nids-network:
+    driver: bridge
+
+volumes:
+  nids-data:
+  nids-models:

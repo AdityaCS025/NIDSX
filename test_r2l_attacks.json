@@ -1,0 +1,114 @@
+{
+  "test_scenarios": {
+    "description": "Remote-to-Local (R2L) attack test cases for NIDS",
+    "categories": {
+      "r2l_attacks": [
+        {
+          "name": "Password Guessing (Telnet)",
+          "description": "Brute force password attack on telnet service",
+          "data": {
+            "duration": 0,
+            "protocol_type": "tcp",
+            "service": "telnet",
+            "flag": "SF",
+            "src_bytes": 129,
+            "dst_bytes": 174,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 1,
+            "num_failed_logins": 5,
+            "logged_in": 0,
+            "count": 1,
+            "srv_count": 1
+          },
+          "expected_result": "Attack (High probability > 0.8)"
+        },
+        {
+          "name": "FTP Brute Force",
+          "description": "Password guessing attack on FTP service",
+          "data": {
+            "duration": 0,
+            "protocol_type": "tcp",
+            "service": "ftp",
+            "flag": "SF",
+            "src_bytes": 26,
+            "dst_bytes": 157,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 1,
+            "num_failed_logins": 3,
+            "logged_in": 0,
+            "count": 1,
+            "srv_count": 1
+          },
+          "expected_result": "Attack (High probability > 0.7)"
+        },
+        {
+          "name": "PHF Attack",
+          "description": "CGI vulnerability exploitation attempt",
+          "data": {
+            "duration": 0,
+            "protocol_type": "tcp",
+            "service": "http",
+            "flag": "SF",
+            "src_bytes": 1500,
+            "dst_bytes": 0,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 1,
+            "num_failed_logins": 0,
+            "logged_in": 0,
+            "count": 1,
+            "srv_count": 1
+          },
+          "expected_result": "Attack (Medium to High probability > 0.6)"
+        },
+        {
+          "name": "Warezclient",
+          "description": "Unauthorized file access attempt",
+          "data": {
+            "duration": 5,
+            "protocol_type": "tcp",
+            "service": "ftp",
+            "flag": "SF",
+            "src_bytes": 0,
+            "dst_bytes": 50000,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 0,
+            "num_failed_logins": 0,
+            "logged_in": 1,
+            "count": 1,
+            "srv_count": 1
+          },
+          "expected_result": "Attack (Medium probability > 0.5)"
+        },
+        {
+          "name": "Multihop Attack",
+          "description": "Connection through multiple intermediate hosts",
+          "data": {
+            "duration": 10,
+            "protocol_type": "tcp",
+            "service": "telnet",
+            "flag": "SF",
+            "src_bytes": 100,
+            "dst_bytes": 200,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 1,
+            "num_failed_logins": 0,
+            "logged_in": 1,
+            "count": 3,
+            "srv_count": 3
+          },
+          "expected_result": "Attack (Medium probability > 0.6)"
+        }
+      ]
+    }
+  }
+}

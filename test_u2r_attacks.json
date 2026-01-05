@@ -1,0 +1,93 @@
+{
+  "test_scenarios": {
+    "description": "User-to-Root (U2R) attack test cases for NIDS",
+    "categories": {
+      "u2r_attacks": [
+        {
+          "name": "Buffer Overflow",
+          "description": "Stack buffer overflow exploitation attempt",
+          "data": {
+            "duration": 0,
+            "protocol_type": "tcp",
+            "service": "telnet",
+            "flag": "SF",
+            "src_bytes": 4096,
+            "dst_bytes": 100,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 1,
+            "hot": 1,
+            "num_failed_logins": 0,
+            "logged_in": 1,
+            "count": 1,
+            "srv_count": 1
+          },
+          "expected_result": "Attack (High probability > 0.8)"
+        },
+        {
+          "name": "Rootkit Installation",
+          "description": "Privilege escalation through rootkit deployment",
+          "data": {
+            "duration": 30,
+            "protocol_type": "tcp",
+            "service": "shell",
+            "flag": "SF",
+            "src_bytes": 1024,
+            "dst_bytes": 2048,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 1,
+            "num_failed_logins": 0,
+            "logged_in": 1,
+            "count": 1,
+            "srv_count": 1
+          },
+          "expected_result": "Attack (High probability > 0.9)"
+        },
+        {
+          "name": "Perl Script Exploit",
+          "description": "Privilege escalation using Perl vulnerabilities",
+          "data": {
+            "duration": 5,
+            "protocol_type": "tcp",
+            "service": "http",
+            "flag": "SF",
+            "src_bytes": 2048,
+            "dst_bytes": 512,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 1,
+            "num_failed_logins": 0,
+            "logged_in": 1,
+            "count": 1,
+            "srv_count": 1
+          },
+          "expected_result": "Attack (Medium to High probability > 0.7)"
+        },
+        {
+          "name": "Local Privilege Escalation",
+          "description": "Exploiting SUID binaries for root access",
+          "data": {
+            "duration": 1,
+            "protocol_type": "tcp",
+            "service": "shell",
+            "flag": "SF",
+            "src_bytes": 512,
+            "dst_bytes": 1024,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 1,
+            "num_failed_logins": 0,
+            "logged_in": 1,
+            "count": 1,
+            "srv_count": 1
+          },
+          "expected_result": "Attack (High probability > 0.8)"
+        }
+      ]
+    }
+  }
+}

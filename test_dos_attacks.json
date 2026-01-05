@@ -1,0 +1,93 @@
+{
+  "test_scenarios": {
+    "description": "Comprehensive test cases for Network Intrusion Detection System",
+    "categories": {
+      "dos_attacks": [
+        {
+          "name": "Neptune DoS Attack",
+          "description": "SYN flood attack with many rejected connections",
+          "data": {
+            "duration": 0,
+            "protocol_type": "tcp",
+            "service": "private",
+            "flag": "REJ",
+            "src_bytes": 0,
+            "dst_bytes": 0,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 0,
+            "num_failed_logins": 0,
+            "logged_in": 0,
+            "count": 255,
+            "srv_count": 255
+          },
+          "expected_result": "Attack (High probability > 0.8)"
+        },
+        {
+          "name": "Smurf ICMP Flood",
+          "description": "ICMP flood attack with high packet count",
+          "data": {
+            "duration": 0,
+            "protocol_type": "icmp",
+            "service": "ecr_i",
+            "flag": "SF",
+            "src_bytes": 1032,
+            "dst_bytes": 0,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 0,
+            "hot": 0,
+            "num_failed_logins": 0,
+            "logged_in": 0,
+            "count": 511,
+            "srv_count": 511
+          },
+          "expected_result": "Attack (High probability > 0.9)"
+        },
+        {
+          "name": "Pod (Ping of Death)",
+          "description": "Oversized ICMP packets causing system crash",
+          "data": {
+            "duration": 0,
+            "protocol_type": "icmp",
+            "service": "eco_i",
+            "flag": "SF",
+            "src_bytes": 65528,
+            "dst_bytes": 0,
+            "land": 0,
+            "wrong_fragment": 1,
+            "urgent": 0,
+            "hot": 0,
+            "num_failed_logins": 0,
+            "logged_in": 0,
+            "count": 1,
+            "srv_count": 1
+          },
+          "expected_result": "Attack (High probability > 0.7)"
+        },
+        {
+          "name": "Back DoS Attack",
+          "description": "Web server DoS through malformed requests",
+          "data": {
+            "duration": 0,
+            "protocol_type": "tcp",
+            "service": "http",
+            "flag": "SF",
+            "src_bytes": 1000000,
+            "dst_bytes": 0,
+            "land": 0,
+            "wrong_fragment": 0,
+            "urgent": 1,
+            "hot": 1,
+            "num_failed_logins": 0,
+            "logged_in": 0,
+            "count": 100,
+            "srv_count": 100
+          },
+          "expected_result": "Attack (High probability > 0.8)"
+        }
+      ]
+    }
+  }
+}
